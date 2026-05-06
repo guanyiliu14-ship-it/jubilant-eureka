@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>个人请假申请</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+ margin:0;
+ padding:0;
+ background:#fff;
+ font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+ color:#111;
+}
+.page{
+ width:100%;
+ max-width:430px;
+ min-height:100vh;
+ margin:0 auto;
+ background:#fff;
+ position:relative;
+ overflow:hidden;
+}
+.top{
+ height:88px;
+ background:#050505;
+ color:#fff;
+ position:relative;
+ z-index:20;
+}
+.close{
+ position:absolute;
+ left:17px;
+ top:31px;
+ font-size:37px;
+ line-height:1;
+ font-weight:200;
+}
+.more{
+ position:absolute;
+ right:20px;
+ top:29px;
+ font-size:30px;
+ line-height:1;
+ letter-spacing:1px;
+}
+.title-mask{
+ position:absolute;
+ left:50%;
+ top:21px;
+ transform:translateX(-50%);
+ width:142px;
+ height:28px;
+ overflow:hidden;
+ text-align:center;
+ white-space:nowrap;
+}
+#topTitle{
+ display:block;
+ font-size:21px;
+ font-weight:500;
+ letter-spacing:0;
+ line-height:28px;
+}
+.domain{
+ position:absolute;
+ left:0;
+ right:0;
+ top:49px;
+ text-align:center;
+ color:#9e9e9e;
+ font-size:15px;
+ line-height:22px;
+}
+.watermark{
+ position:absolute;
+ left:0;
+ right:0;
+ top:88px;
+ bottom:47px;
+ pointer-events:none;
+ z-index:8;
+ overflow:hidden;
+}
+.wm{
+ position:absolute;
+ width:175px;
+ transform:rotate(-28deg);
+ transform-origin:left top;
+ color:rgba(0,0,0,.145);
+ font-size:15.5px;
+ line-height:1.42;
+ font-weight:400;
+ white-space:nowrap;
+}
+.content{
+ position:relative;
+ z-index:5;
+ background:#fff;
+}
+.head{
+ height:197px;
+ position:relative;
+}
+.big-title{
+ position:absolute;
+ left:41px;
+ top:76px;
+ font-size:30px;
+ font-weight:700;
+ letter-spacing:.5px;
+}
+.qrbox{
+ position:absolute;
+ right:24px;
+ top:24px;
+ width:122px;
+ text-align:center;
+}
+.qr{
+ width:116px;
+ height:116px;
+ margin:0 auto;
+ display:block;
+}
+.qrtext{
+ margin-top:11px;
+ font-size:18px;
+ color:#111;
+ line-height:22px;
+}
+.section{
+ height:39px;
+ line-height:39px;
+ padding-left:18px;
+ color:#9a9a9a;
+ font-size:16px;
+ border-top:1px solid #f1f1f1;
+ border-bottom:1px solid #f0f0f0;
+}
+.row{
+ display:flex;
+ min-height:55px;
+ align-items:center;
+ border-bottom:1px solid #efefef;
+ padding:0 18px;
+}
+.label{
+ width:154px;
+ font-size:20px;
+ font-weight:400;
+ color:#111;
+ line-height:1.2;
+}
+.label.red-label{
+ color:#d60000;
+}
+.value{
+ flex:1;
+ min-height:34px;
+ display:flex;
+ align-items:center;
+ outline:none;
+ font-size:21px;
+ font-weight:400;
+ line-height:1.25;
+ color:#111;
+ word-break:break-all;
+}
+.value.red-big{
+ color:#e00000;
+ font-size:33px;
+ font-weight:700;
+}
+.value.red-mid{
+ color:#e00000;
+ font-size:29px;
+ font-weight:600;
+}
+.value.blue{
+ color:#001bb8;
+ font-size:22px;
+ font-weight:400;
+}
+.bottom{
+ height:47px;
+ background:#202020;
+ color:#777;
+ font-size:42px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:90px;
+ position:relative;
+ z-index:20;
+}
+[contenteditable="true"]{
+ -webkit-user-select:text;
+ user-select:text;
+}
+[contenteditable="true"]:focus{
+ background:rgba(255,240,120,.18);
+ border-radius:2px;
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+ <div class="top">
+ <div class="close">×</div>
+ <div class="title-mask"><div id="topTitle">个人请假申请</div></div>
+ <!-- 仅此处修改为你需要的域名 -->
+ <div class="domain">hkc.educationgroup.cn</div>
+ <div class="more">…</div>
+ </div>
+
+ <div class="watermark" id="watermark"></div>
+
+ <div class="content">
+ <div class="head">
+ <div class="big-title">请假单</div>
+ <div class="qrbox">
+ <canvas id="qrCanvas" class="qr" width="116" height="116"></canvas>
+ <div class="qrtext">请假二维码</div>
+ </div>
+ </div>
+
+ <div class="section">请假详细信息</div>
+
+ <div class="row">
+ <div class="label">学号：</div>
+ <div class="value" id="studentId" contenteditable="true">202315011853</div>
+ </div>
+
+ <div class="row">
+ <div class="label">姓名：</div>
+ <div class="value" id="name" contenteditable="true">王锦财</div>
+ </div>
+
+ <div class="row">
+ <div class="label red-label">请假主要去向：</div>
+ <div class="value red-big" id="direction" contenteditable="true">离校不离岛</div>
+ </div>
+
+ <div class="row">
+ <div class="label">请假审批状态：</div>
+ <div class="value red-big" id="status" contenteditable="true">审批通过!</div>
+ </div>
+
+ <div class="row">
+ <div class="label">扫码人：</div>
+ <div class="value red-mid" id="scanner" contenteditable="true">演示人员</div>
+ </div>
+
+ <div class="row">
+ <div class="label">扫码次数：</div>
+ <div class="value red-mid" id="scanCount" contenteditable="true">5</div>
+ </div>
+
+ <div class="row">
+ <div class="label">请假开始时间：</div>
+ <div class="value blue" id="startTime" contenteditable="true">2026/04/15 08:27</div>
+ </div>
+
+ <div class="row">
+ <div class="label">请假结束时间：</div>
+ <div class="value blue" id="endTime" contenteditable="true">2026/04/16 08:26</div>
+ </div>
+
+ <div class="row">
+ <div class="label">请假类型：</div>
+ <div class="value" id="leaveType" contenteditable="true">病假</div>
+ </div>
+
+ <div class="row">
+ <div class="label">请假具体地址：</div>
+ <div class="value" id="address" contenteditable="true">演示地点</div>
+ </div>
+
+ <div class="row">
+ <div class="label">家长电话：</div>
+ <div class="value" id="parentPhone" contenteditable="true">13800000000</div>
+ </div>
+
+ <div class="row">
+ <div class="label">学生电话：</div>
+ <div class="value" id="studentPhone" contenteditable="true">17800000000</div>
+ </div>
+ </div>
+
+ <div class="bottom">
+ <span>‹</span>
+ <span>›</span>
+ </div>
+</div>
+
+<script>
+const ids = [
+ "studentId","name","direction","status","scanner","scanCount",
+ "startTime","endTime","leaveType","address","parentPhone","studentPhone"
+];
+
+function t(id){
+ return document.getElementById(id).innerText.trim();
+}
+
+function getDate(){
+ const raw = t("startTime");
+ const m = raw.match(/(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})/);
+ if(!m) return "2026-04-15";
+ return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+}
+
+function drawWatermark(){
+ const box = document.getElementById("watermark");
+ box.innerHTML = "";
+
+ const name = t("name") || "姓名";
+ const id = t("studentId") || "学号";
+ const date = getDate();
+
+ const html = `${name}<br>${id}<br>${date}`;
+
+ const points = [
+ [-22, 34], [204, 34],
+ [-22, 154], [204, 154],
+ [-22, 274], [204, 274],
+ [-22, 394], [204, 394],
+ [-22, 514], [204, 514],
+ [-22, 634], [204, 634],
+ [-22, 754], [204, 754],
+ [-22, 874], [204, 874]
+ ];
+
+ points.forEach(p=>{
+ const div = document.createElement("div");
+ div.className = "wm";
+ div.innerHTML = html;
+ div.style.left = p[0] + "px";
+ div.style.top = p[1] + "px";
+ box.appendChild(div);
+ });
+}
+
+function hash(str){
+ let h = 0;
+ for(let i=0;i<str.length;i++){
+ h = ((h << 5) - h) + str.charCodeAt(i);
+ h |= 0;
+ }
+ return Math.abs(h);
+}
+
+function drawEye(ctx,x,y){
+ ctx.fillStyle="#000";
+ ctx.fillRect(x,y,30,30);
+ ctx.fillStyle="#fff";
+ ctx.fillRect(x+5,y+5,20,20);
+ ctx.fillStyle="#000";
+ ctx.fillRect(x+10,y+10,10,10);
+}
+
+function drawQR(){
+ const canvas = document.getElementById("qrCanvas");
+ const ctx = canvas.getContext("2d");
+
+ const data = ids.map(id=>t(id)).join("|") + "|" + getDate();
+ const h = hash(data);
+
+ ctx.fillStyle="#fff";
+ ctx.fillRect(0,0,116,116);
+
+ ctx.fillStyle="#000";
+ const cell = 4;
+ const offset = 2;
+
+ for(let y=0;y<28;y++){
+ for(let x=0;x<28;x++){
+ const inEye =
+ (x<8 && y<8) ||
+ (x>19 && y<8) ||
+ (x<8 && y>19);
+ if(inEye) continue;
+
+ const v = (x*17 + y*29 + x*y*3 + h) % 13;
+ if(v<6){
+ ctx.fillRect(offset+x*cell, offset+y*cell, cell, cell);
+ }
+ }
+ }
+
+ drawEye(ctx,2,2);
+ drawEye(ctx,84,2);
+ drawEye(ctx,2,84);
+}
+
+function refresh(){
+ drawWatermark();
+ drawQR();
+}
+
+ids.forEach(id=>{
+ document.getElementById(id).addEventListener("input", refresh);
+});
+
+const base = "个人请假申请";
+let idx = 0;
+setInterval(()=>{
+ idx = (idx + 1) % base.length;
+ document.getElementById("topTitle").innerText =
+ base.slice(idx) + base.slice(0,idx);
+}, 650);
+
+refresh();
+</script>
+<script>// 2小时有效期配置
+const EXPIRE_TIME = 7200000;
+const KEY_TIME = "site_first_open_2026";
+const KEY_TOKEN = "site_visitor_token";
+
+// 拦截本地运行
+if (window.location.protocol === "file:" || window.location.hostname === "localhost") {
+ document.body.innerHTML = "<div style='color:red;font-size:24px;text-align:center;padding:100px;'>非法本地运行，页面已拒绝加载</div>";
+ throw new Error("Local access blocked");
+}
+
+// 生成访客唯一标识
+function getVisitorToken() {
+ let token = localStorage.getItem(KEY_TOKEN);
+ if (!token) {
+ token = Math.random().toString(36).substr(2) + Date.now();
+ localStorage.setItem(KEY_TOKEN, token);
+ }
+ return token;
+}
+const visitorToken = getVisitorToken();
+
+// 2小时时效控制
+const firstOpen = localStorage.getItem(KEY_TIME);
+const now = Date.now();
+if (!firstOpen) {
+ localStorage.setItem(KEY_TIME, now.toString());
+} else if (now - parseInt(firstOpen) > EXPIRE_TIME) {
+ document.body.innerHTML = "<div style='font-size:24px;text-align:center;padding:100px;'>页面已过期，时效结束，无法访问</div>";
+ throw new Error("Page expired");
+}
+
+// 禁止页面所有编辑
+document.querySelectorAll("[contenteditable]").forEach(el => el.setAttribute("contenteditable", "false"));
+document.addEventListener("keydown", e => {
+ if (e.ctrlKey && ["c","v","x","a","s"].includes(e.key.toLowerCase())
+ || e.key === "F12" || e.key === "Delete" || e.key === "Backspace") {
+ e.preventDefault();
+ }
+});
+
+// 禁用右键、选中、复制、拖拽
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("selectstart", e => e.preventDefault());
+document.addEventListener("copy", e => e.preventDefault());
+document.addEventListener("cut", e => e.preventDefault());
+document.addEventListener("paste", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+</script>
+</body>
+</html>
